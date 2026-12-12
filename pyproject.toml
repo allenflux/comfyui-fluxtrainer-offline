@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-fluxtrainer-offline"
 description = "Offline-ready, memory-guarded repackaging of ComfyUI-FluxTrainer with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.0.3"
+version = "1.0.4"
 dependencies = []
 
 [project.urls]
