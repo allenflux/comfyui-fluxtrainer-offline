@@ -225,7 +225,7 @@ flowchart LR
 | 必填 | `save_dtype` | `COMBO` | 下拉选项 |
 | 必填 | `sd3_models` | `TRAIN_SD3_MODELS` | — |
 | 必填 | `train_text_encoder` | `COMBO` | 下拉选项 |
-| 必填 | `training_shift` | `FLOAT` | 0.0 ～ 10.0 |
+| 必填 | `training_shift `（末尾含一个空格） | `FLOAT` | 0.0 ～ 10.0 |
 | 可选 | `additional_args` | `STRING` | 文本 |
 | 可选 | `block_args` | `ARGS` | — |
 | 可选 | `loss_args` | `ARGS` | — |

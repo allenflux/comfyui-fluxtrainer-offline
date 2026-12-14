@@ -330,7 +330,7 @@ flowchart LR
 | 必填 | `use_adopt` | `BOOLEAN` | 布尔值 |
 | 必填 | `use_bias_correction` | `BOOLEAN` | 布尔值 |
 | 必填 | `use_cautious` | `BOOLEAN` | 布尔值 |
-| 必填 | `use_focus` | `BOOLEAN` | 布尔值 |
+| 必填 | `use_focus `（末尾含一个空格） | `BOOLEAN` | 布尔值 |
 | 必填 | `use_grams` | `BOOLEAN` | 布尔值 |
 | 必填 | `use_orthograd` | `BOOLEAN` | 布尔值 |
 | 必填 | `use_stableadamw` | `BOOLEAN` | 布尔值 |
