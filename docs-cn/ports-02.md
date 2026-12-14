@@ -1,4 +1,4 @@
-# ComfyUI-FluxTrainer · 接线图册
+# FluxTrainer · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `FluxTrainValidationSettings`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train Validation Settings"]
-    A["base_shift · FLOAT<br/>guidance_scale · FLOAT<br/>height · INT<br/>max_shift · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["validation_settings · VALSETTINGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train Validation Settings · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -49,15 +41,7 @@ flowchart LR
 
 工作流标识 `FluxTrainerLossConfig`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Trainer Loss Config"]
-    A["huber_c · FLOAT<br/>huber_scale · FLOAT<br/>huber_schedule · COMBO<br/>loss_type · COMBO"] -->|必填| N
-    N -->|输出| Z["loss_args · ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Trainer Loss Config · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,17 +57,7 @@ flowchart LR
 
 工作流标识 `FluxTrainModelSelect`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["FluxTrain ModelSelect"]
-    A["clip_l · COMBO<br/>t5 · COMBO<br/>transformer · COMBO<br/>vae · COMBO"] -->|必填| N
-    B["lora_path · STRING"] -->|可选| N
-    N -->|输出| Z["flux_models · TRAIN_FLUX_MODELS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FluxTrain ModelSelect · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,17 +74,7 @@ flowchart LR
 
 工作流标识 `InitFluxLoRATraining`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Init Flux LoRA Training"]
-    A["apply_t5_attn_mask · BOOLEAN<br/>attention_mode · COMBO<br/>blocks_to_swap · INT<br/>cache_latents · COMBO<br/>另有 24 项"] -->|必填| N
-    B["T5_lr · FLOAT<br/>additional_args · STRING<br/>block_args · ARGS<br/>clip_l_lr · FLOAT<br/>另有 5 项"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>epochs_count · INT<br/>args · KOHYA_ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Init Flux LoRA Training · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -161,17 +125,7 @@ flowchart LR
 
 工作流标识 `InitFluxTraining`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Init Flux Training"]
-    A["apply_t5_attn_mask · BOOLEAN<br/>attention_mode · COMBO<br/>blocks_to_swap · INT<br/>cache_latents · COMBO<br/>另有 26 项"] -->|必填| N
-    B["additional_args · STRING<br/>resume_args · ARGS"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>epochs_count · INT<br/>args · KOHYA_ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Init Flux Training · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -217,15 +171,7 @@ flowchart LR
 
 工作流标识 `OptimizerConfig`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Optimizer Config"]
-    A["extra_optimizer_args · STRING<br/>lr_scheduler · COMBO<br/>lr_scheduler_num_cycles · INT<br/>lr_scheduler_power · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["optimizer_settings · ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Optimizer Config · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -245,15 +191,7 @@ flowchart LR
 
 工作流标识 `OptimizerConfigAdafactor`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Optimizer Config Adafactor"]
-    A["clip_threshold · FLOAT<br/>extra_optimizer_args · STRING<br/>lr_scheduler · COMBO<br/>lr_scheduler_num_cycles · INT<br/>另有 7 项"] -->|必填| N
-    N -->|输出| Z["optimizer_settings · ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Optimizer Config Adafactor · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -276,15 +214,7 @@ flowchart LR
 
 工作流标识 `OptimizerConfigProdigy`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Optimizer Config Prodigy"]
-    A["decouple · BOOLEAN<br/>extra_optimizer_args · STRING<br/>lr_scheduler · COMBO<br/>lr_scheduler_num_cycles · INT<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["optimizer_settings · ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Optimizer Config Prodigy · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -306,15 +236,7 @@ flowchart LR
 
 工作流标识 `OptimizerConfigProdigyPlusScheduleFree`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Optimizer Config ProdigyPlusScheduleFree"]
-    A["d0 · FLOAT<br/>d_coef · FLOAT<br/>extra_optimizer_args · STRING<br/>lr · FLOAT<br/>另有 12 项"] -->|必填| N
-    N -->|输出| Z["optimizer_settings · ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Optimizer Config ProdigyPlusScheduleFree · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -342,15 +264,7 @@ flowchart LR
 
 工作流标识 `SD3TrainValidationSettings`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["SD3 Train Validation Settings"]
-    A["guidance_scale · FLOAT<br/>height · INT<br/>seed · INT<br/>steps · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["validation_settings · VALSETTINGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SD3 Train Validation Settings · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# ComfyUI-FluxTrainer · 接线图册
+# FluxTrainer · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `TrainDatasetRegularization`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Train Dataset Regularization"]
-    A["class_tokens · STRING<br/>dataset_path · STRING<br/>num_repeats · INT"] -->|必填| N
-    N -->|输出| Z["subset · JSON"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Train Dataset Regularization · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `TrainNetworkConfig`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Train Network Config"]
-    A["extra_network_args · STRING<br/>factor · INT<br/>lycoris_preset · COMBO<br/>network_type · COMBO"] -->|必填| N
-    N -->|输出| Z["network_config · NETWORK_CONFIG"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Train Network Config · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,17 +52,7 @@ flowchart LR
 
 工作流标识 `TrainDatasetAdd`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["TrainDatasetAdd"]
-    A["batch_size · INT<br/>bucket_no_upscale · BOOLEAN<br/>class_tokens · STRING<br/>dataset_config · JSON<br/>另有 7 项"] -->|必填| N
-    B["regularization · JSON"] -->|可选| N
-    N -->|输出| Z["dataset · JSON"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TrainDatasetAdd · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -102,17 +76,7 @@ flowchart LR
 
 工作流标识 `TrainDatasetGeneralConfig`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["TrainDatasetGeneralConfig"]
-    A["alpha_mask · BOOLEAN<br/>caption_dropout_rate · FLOAT<br/>color_aug · BOOLEAN<br/>flip_aug · BOOLEAN<br/>另有 1 项"] -->|必填| N
-    B["caption_extension · STRING<br/>reset_on_queue · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["dataset_general · JSON"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TrainDatasetGeneralConfig · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -131,17 +95,7 @@ flowchart LR
 
 工作流标识 `UploadToHuggingFace`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Upload To HuggingFace"]
-    A["network_trainer · NETWORKTRAINER<br/>private · BOOLEAN<br/>repo_id · STRING<br/>revision · STRING<br/>另有 1 项"] -->|必填| N
-    B["token · STRING"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>status · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Upload To HuggingFace · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,15 +114,7 @@ flowchart LR
 
 工作流标识 `VisualizeLoss`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Visualize Loss"]
-    A["height · INT<br/>log_scale · BOOLEAN<br/>network_trainer · NETWORKTRAINER<br/>normalize_y · BOOLEAN<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["plot · IMAGE<br/>loss_list · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Visualize Loss · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,17 +134,7 @@ flowchart LR
 
 工作流标识 `InitSD3LoRATraining`　·　菜单 `FluxTrainer/SD3`
 
-```mermaid
-flowchart LR
-    N["Init SD3 LoRA Training"]
-    A["T5_lr · FLOAT<br/>attention_mode · COMBO<br/>blocks_to_swap · INT<br/>cache_latents · COMBO<br/>另有 20 项"] -->|必填| N
-    B["additional_args · STRING<br/>block_args · ARGS<br/>loss_args · ARGS<br/>resume_args · ARGS"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>epochs_count · INT<br/>args · KOHYA_ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Init SD3 LoRA Training · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -240,17 +176,7 @@ flowchart LR
 
 工作流标识 `SD3ModelSelect`　·　菜单 `FluxTrainer/SD3`
 
-```mermaid
-flowchart LR
-    N["SD3 Model Select"]
-    A["clip_g · COMBO<br/>clip_l · COMBO<br/>t5 · COMBO<br/>transformer · COMBO"] -->|必填| N
-    B["lora_path · STRING"] -->|可选| N
-    N -->|输出| Z["sd3_models · TRAIN_SD3_MODELS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SD3 Model Select · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -267,17 +193,7 @@ flowchart LR
 
 工作流标识 `InitSDXLLoRATraining`　·　菜单 `FluxTrainer/SDXL`
 
-```mermaid
-flowchart LR
-    N["Init SDXL LoRA Training"]
-    A["SDXL_models · TRAIN_SDXL_MODELS<br/>attention_mode · COMBO<br/>blocks_to_swap · INT<br/>cache_latents · COMBO<br/>另有 19 项"] -->|必填| N
-    B["additional_args · STRING<br/>block_args · ARGS<br/>loss_args · ARGS<br/>network_config · NETWORK_CONFIG<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>epochs_count · INT<br/>args · KOHYA_ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Init SDXL LoRA Training · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -319,17 +235,7 @@ flowchart LR
 
 工作流标识 `SDXLModelSelect`　·　菜单 `FluxTrainer/SDXL`
 
-```mermaid
-flowchart LR
-    N["SDXL Model Select"]
-    A["checkpoint · COMBO"] -->|必填| N
-    B["lora_path · STRING"] -->|可选| N
-    N -->|输出| Z["sdxl_models · TRAIN_SDXL_MODELS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SDXL Model Select · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# ComfyUI-FluxTrainer · 接线图册
+# FluxTrainer · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)
 
@@ -13,17 +13,7 @@
 
 工作流标识 `SDXLTrainValidate`　·　菜单 `FluxTrainer/SDXL`
 
-```mermaid
-flowchart LR
-    N["SDXL Train Validate"]
-    A["network_trainer · NETWORKTRAINER"] -->|必填| N
-    B["validation_settings · VALSETTINGS"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>validation_images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SDXL Train Validate · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -38,15 +28,7 @@ flowchart LR
 
 工作流标识 `SDXLTrainValidationSettings`　·　菜单 `FluxTrainer/SDXL`
 
-```mermaid
-flowchart LR
-    N["SDXL Train Validation Settings"]
-    A["guidance_scale · FLOAT<br/>height · INT<br/>sampler · COMBO<br/>seed · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["validation_settings · VALSETTINGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SDXL Train Validation Settings · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

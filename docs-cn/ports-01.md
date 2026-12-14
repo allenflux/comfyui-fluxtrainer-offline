@@ -1,4 +1,4 @@
-# ComfyUI-FluxTrainer · 接线图册
+# FluxTrainer · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `ExtractFluxLoRA`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Extract Flux LoRA"]
-    A["clamp_quantile · FLOAT<br/>dim · INT<br/>finetuned_model · COMBO<br/>load_device · COMBO<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["output_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Extract Flux LoRA · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -51,15 +43,7 @@ flowchart LR
 
 工作流标识 `FluxKohyaInferenceSampler`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Kohya Inference Sampler"]
-    A["apply_t5_attn_mask · BOOLEAN<br/>flux_models · TRAIN_FLUX_MODELS<br/>guidance_scale · FLOAT<br/>height · INT<br/>另有 7 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Kohya Inference Sampler · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -82,15 +66,7 @@ flowchart LR
 
 工作流标识 `FluxTrainEnd`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux LoRA Train End"]
-    A["network_trainer · NETWORKTRAINER<br/>save_state · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["lora_name · STRING<br/>metadata · STRING<br/>lora_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux LoRA Train End · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -108,17 +84,7 @@ flowchart LR
 
 工作流标识 `FluxTrainAndValidateLoop`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train And Validate Loop"]
-    A["network_trainer · NETWORKTRAINER<br/>save_at_steps · INT<br/>validate_at_steps · INT"] -->|必填| N
-    B["validation_settings · VALSETTINGS"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>steps · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train And Validate Loop · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -135,15 +101,7 @@ flowchart LR
 
 工作流标识 `FluxTrainBlockSelect`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train Block Select"]
-    A["include · STRING"] -->|必填| N
-    N -->|输出| Z["block_args · ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train Block Select · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -156,15 +114,7 @@ flowchart LR
 
 工作流标识 `FluxTrainLoop`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train Loop"]
-    A["network_trainer · NETWORKTRAINER<br/>steps · INT"] -->|必填| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>steps · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train Loop · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -179,15 +129,7 @@ flowchart LR
 
 工作流标识 `FluxTrainResume`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train Resume"]
-    A["load_state_path · STRING<br/>skip_until_initial_step · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["resume_args · ARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train Resume · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -201,15 +143,7 @@ flowchart LR
 
 工作流标识 `FluxTrainSave`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train Save LoRA"]
-    A["copy_to_comfy_lora_folder · BOOLEAN<br/>network_trainer · NETWORKTRAINER<br/>save_state · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>lora_path · STRING<br/>steps · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train Save LoRA · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,15 +160,7 @@ flowchart LR
 
 工作流标识 `FluxTrainSaveModel`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train Save Model"]
-    A["copy_to_comfy_model_folder · BOOLEAN<br/>end_training · BOOLEAN<br/>network_trainer · NETWORKTRAINER"] -->|必填| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>model_path · STRING<br/>steps · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train Save Model · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -251,17 +177,7 @@ flowchart LR
 
 工作流标识 `FluxTrainValidate`　·　菜单 `FluxTrainer`
 
-```mermaid
-flowchart LR
-    N["Flux Train Validate"]
-    A["network_trainer · NETWORKTRAINER"] -->|必填| N
-    B["validation_settings · VALSETTINGS"] -->|可选| N
-    N -->|输出| Z["network_trainer · NETWORKTRAINER<br/>validation_images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Train Validate · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
